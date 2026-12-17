@@ -22,7 +22,7 @@
     "lodash": "^4.18.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "^8.3.0",
+    "react-router": "^8.5.1",
     "recharts": "^3.10.1",
     "styled-components": "^6.5.3",
     "typescript": "^5.9.3",
