@@ -222,7 +222,9 @@ def get_highest_vt(response: dict) -> Tuple[int, str]:
         vt_count = r.get("enrichment", {}).get("virustotal", 0)
         if vt_count > highest_vt_count:
             highest_vt_count = vt_count
-            highest_vt_sha256 = r["scan"]["hash"]["sha256"]
+            # Some scanned files (e.g. ones a scanner failed on) carry no
+            # scan.hash data, so read the hash without assuming it exists.
+            highest_vt_sha256 = (r.get("scan") or {}).get("hash", {}).get("sha256", "")
 
     return highest_vt_count, highest_vt_sha256
 
@@ -299,7 +301,7 @@ def get_hashes(response: dict) -> list:
         if "scan" in response and "hash" in response["scan"]
         else {}
     )
-    del hashes["elapsed"]
+    hashes.pop("elapsed", None)
     return hashes.items()
 
 class User(db.Model):
